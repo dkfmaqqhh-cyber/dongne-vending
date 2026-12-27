@@ -22,6 +22,7 @@ layout: base
 </div></div>
 {%- comment -%} 132차: 글 → 시·도 지역 페이지 연결 {%- endcomment -%}
 <nav class="ar-near pa-area" aria-label="지역별 설치 안내"><strong>지역별 자판기 설치 안내</strong>{% for a in site.data.regions %}{% if a.page %}<a href="{{ a.page | relative_url }}">{{ a.name }}</a>{% endif %}{% endfor %}<a href="{{ '/area/' | relative_url }}">전체 지역 보기</a></nav>
+<nav class="ar-near pa-area" aria-label="상품별 자판기 안내"><strong>상품별 자판기 안내</strong>{% for a in site.data.products %}<a href="{{ a.page | relative_url }}">{{ a.name }}</a>{% endfor %}</nav>
 {% assign others = site.posts | where_exp: "p", "p.url != page.url" %}
 {% if others.size > 0 %}<div class="pa-more"><h2>다른 정보 글</h2><div class="pl-grid">{% for p in others limit:3 %}{% include card.html p=p %}{% endfor %}</div></div>{% endif %}
 </div>

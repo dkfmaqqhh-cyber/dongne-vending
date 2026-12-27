@@ -2285,6 +2285,10 @@ html{scroll-behavior:smooth}
   .h2-panel{padding:24px 22px 22px}
   .h2-title{font-size:38px !important}
 }
+/* 135차: 메뉴 4개 — 좁은 화면은 로고 줄 + 메뉴 줄 */
+@media (max-width:520px){header .wrap.nav{height:auto !important;flex-wrap:wrap;row-gap:6px;padding-top:8px !important;padding-bottom:8px !important}.menu-area{width:100%}.menu{width:100%;gap:5px !important}.menu a{flex:1;text-align:center;padding:7px 4px !important;font-size:13px !important;letter-spacing:-.3px}.brand-img img{height:34px !important}#types,#machines,#place,#case,#contact,#feature,#info{scroll-margin-top:106px}}
+/* 135차: 상품별 안내 링크 */
+.vm-product-more{margin:16px 0 0;text-align:center;font-size:15px;word-break:keep-all}.vm-product-more a{color:#ff5b14;font-weight:800;text-decoration:none}.vm-product-more span{display:block;margin-top:4px;color:#8a7766;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -2292,7 +2296,7 @@ html{scroll-behavior:smooth}
 <div class="wrap nav">
 <a class="brand brand-img" href="#" aria-label="동네자판기 홈으로"><img src="images/img_02_649dbf922e.png" alt="동네자판기 DONGNE VENDING" width="196" height="56"/></a>
 <div class="menu-area">
-<nav class="menu"><a href="#types">자판기종류</a><a href="#place">설치장소·사례</a><a href="#info">정보</a></nav>
+<nav class="menu"><a href="#types">자판기종류</a><a href="#place">설치장소·사례</a><a href="/product/">상품별</a><a href="#info">정보</a></nav>
 </div>
 </div>
 </header>
@@ -2337,6 +2341,7 @@ html{scroll-behavior:smooth}
 <div class="vm-product-chip-grid">
 <div class="vm-product-chip">음료</div><div class="vm-product-chip">간식</div><div class="vm-product-chip">도시락</div><div class="vm-product-chip">샐러드</div><div class="vm-product-chip">냉장 간편식</div><div class="vm-product-chip">냉동 간편식</div><div class="vm-product-chip">밀키트</div><div class="vm-product-chip">생활용품</div><div class="vm-product-chip">반려동물용품</div><div class="vm-product-chip">굿즈 · 캐릭터 상품</div>
 </div>
+<p class="vm-product-more"><a href="{{ '/product/' | relative_url }}">상품별 자판기 안내 보기 →</a> <span>음료 · 과자 · 아이스크림 · 컵라면 · 굿즈 · 샐러드</span></p>
 </div>
 </div>
 </section>
@@ -2719,7 +2724,7 @@ html{scroll-behavior:smooth}
 <p class="sf-name">동네자판기</p>
 <p class="sf-biz">운영: 동네자판기 (LK 자판기 공식 판매·설치점) · 전화 <a href="tel:01079902378">010-7990-2378</a></p>
 <p class="sf-biz">무인자판기 설치·임대·렌탈 상담</p>
-<p class="sf-links"><a href="{{ '/area/' | relative_url }}">지역별 설치 안내</a> · <a href="{{ '/privacy/' | relative_url }}"><b>개인정보 처리방침</b></a></p>
+<p class="sf-links"><a href="{{ '/area/' | relative_url }}">지역별 설치 안내</a> · <a href="{{ '/product/' | relative_url }}">상품별 자판기 안내</a> · <a href="{{ '/privacy/' | relative_url }}"><b>개인정보 처리방침</b></a></p>
 <p class="sf-copy">© 2026 동네자판기</p>
 </div></footer>
 {% include float-cta.html min=901 after=600 %}

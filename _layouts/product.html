@@ -1,0 +1,49 @@
+---
+layout: base
+---
+{%- comment -%} 135차: 상품별 자판기 페이지 틀(키워드 고정 페이지). 상품별 내용은 각 페이지 front matter, 목록은 _data/products.yml {%- endcomment -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in page.faq %}{"@type":"Question","name":{{ f.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"동네자판기","item":"{{ site.main_url }}/"},{"@type":"ListItem","position":2,"name":"상품별 자판기 안내","item":"{{ site.main_url }}/product/"},{"@type":"ListItem","position":3,"name":{{ page.h1 | jsonify }},"item":"{{ site.main_url }}{{ page.url }}"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":{{ page.h1 | jsonify }},"serviceType":"무인자판기 임대·설치","description":{{ page.description | jsonify }},"url":"{{ site.main_url }}{{ page.url }}","areaServed":{"@type":"Country","name":"대한민국"},"provider":{"@type":"Organization","@id":"{{ site.main_url }}/#org","name":"동네자판기","url":"{{ site.main_url }}/","telephone":"+82-10-7990-2378"}}
+</script>
+<section class="rg-hero"><div class="bw rg-hero-in"><div>
+<nav class="rg-crumb" aria-label="현재 위치"><a href="{{ '/' | relative_url }}">홈</a> › <a href="{{ '/product/' | relative_url }}">상품별 자판기 안내</a> › <span>{{ page.product_name }}</span></nav>
+<div class="rg-ey">Product</div>
+<h1>{{ page.h1 }}</h1>
+<p>{{ page.lead }}</p>
+<a class="rg-btn" href="https://naver.me/GxrdxD4F" target="_blank" rel="noopener">무료 견적받기</a></div>
+<figure class="rg-ph{% if page.hero_wide %} wide{% endif %} pd-ph"><img src="{{ '/images/' | append: page.hero | relative_url }}" alt="{{ page.hero_alt }}" fetchpriority="high"/>{% if page.hero_cap %}<figcaption>{{ page.hero_cap }}</figcaption>{% endif %}</figure></div></section>
+
+<div class="bw"><section class="rg-b"><div class="rg-ey">Fit</div><h2>{{ page.product_name }} 자판기, 어떤 곳에 맞을까요?</h2>
+<p>{{ page.fit_intro }}</p>
+<div class="pd-two"><div class="pd-box"><b>이런 곳에 맞습니다</b><ul>{% for i in page.fit %}<li>{{ i }}</li>{% endfor %}</ul></div>
+<div class="pd-box n"><b>이런 곳엔 다른 방법이 나을 수 있습니다</b><ul>{% for i in page.notfit %}<li>{{ i }}</li>{% endfor %}</ul></div></div></section></div>
+
+<section class="rg-band"><div class="bw"><div class="rg-ey">Items</div><h2>{{ page.product_name }} 자판기에 넣을 수 있는 상품</h2>
+<p>{{ page.items_intro }}</p>
+<div class="rg-ch">{% for s in page.items %}<span>{{ s }}</span>{% endfor %}</div>
+{% if page.items_note %}<div class="rg-note">{{ page.items_note }}</div>{% endif %}</div></section>
+
+<div class="bw"><section class="rg-b"><div class="rg-ey">Setting</div><h2>진열·보관은 이렇게 정합니다</h2>
+<div class="pd-tw"><table class="pd-tb"><tbody>{% for r in page.setting %}<tr><th>{{ r.k }}</th><td>{{ r.v }}</td></tr>{% endfor %}</tbody></table></div>
+{% if page.case_note %}<div class="rg-note">{{ page.case_note }}</div>{% endif %}</section></div>
+
+<section class="rg-band w"><div class="bw"><div class="rg-ey">Cost</div><h2>{{ page.product_name }} 자판기 설치 비용은 무엇에 따라 달라지나요?</h2>
+<p>동네자판기(LK 자판기 공식 판매·설치점)는 1대 기준 설치비 포함 23만 원부터 안내하며, 2대 이상 설치하면 할인이 가능합니다. 실제 견적은 아래 조건에 따라 달라집니다.</p>
+<ul class="rg-li"><li><b>기종:</b> {{ page.cost_type }}</li><li><b>대수:</b> 한 대로 시작할지, 보조 자판기를 함께 둘지</li><li><b>칸 구성:</b> 상품 크기에 맞춘 트레이 수(설치 후 바꾸면 출장료가 따로 듭니다)</li><li><b>설치 환경:</b> 계단 반입, 지게차·유리문 탈거가 필요한 경우, 도서·산간 지역</li></ul>
+<p>구매는 일시불·36개월 할부로 진행하며, 렌탈은 전화 상담(010-7990-2378)에서만 안내합니다. 계약 개시 후 36개월 무상 A/S(원격 점검·방문 수리)를 받을 수 있습니다.</p></div></section>
+
+<section class="rg-band"><div class="bw"><div class="rg-ey">Ready</div><h2>상담 전에 이것만 준비하시면 됩니다</h2><div class="rg-st">
+<div><b>설치 위치 사진</b>자판기를 둘 자리와 주변 통로가 보이게 찍어 주세요.</div><div><b>콘센트·인터넷</b>220V 콘센트 1개를 비울 수 있는지, 랜선이 닿는지 알려주세요.</div><div><b>팔고 싶은 {{ page.product_name }}</b>{{ page.ready_item }}</div></div></div></section>
+
+{% if page.posts %}<div class="bw"><div class="pa-more rg-more"><h2>{{ page.product_name }} 자판기와 함께 보면 좋은 글</h2><div class="pl-grid">{% for sl in page.posts %}{% assign u = '/posts/' | append: sl | append: '/' %}{% assign rp = site.posts | where: "url", u | first %}{% if rp %}{% include card.html p=rp %}{% endif %}{% endfor %}</div></div></div>{% endif %}
+<div class="bw"><section class="pa-faq ar-faq"><h2>{{ page.product_name }} 자판기 자주 묻는 질문</h2>{% for f in page.faq %}<details{% if forloop.first %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</section>
+{% if page.refs %}<p class="pd-ref"><small>참고: {{ page.refs | join: " / " }}</small></p>{% endif %}
+<nav class="ar-near" aria-label="다른 상품"><strong>다른 상품 자판기</strong>{% for a in site.data.products %}{% if a.id != page.product %}<a href="{{ a.page | relative_url }}">{{ a.name }}</a>{% endif %}{% endfor %}<a href="{{ '/product/' | relative_url }}">전체 상품 보기</a></nav>
+<nav class="ar-near" aria-label="지역별 설치 안내"><strong>지역별 설치 안내</strong>{% for a in site.data.regions %}{% if a.page %}<a href="{{ a.page | relative_url }}">{{ a.name }}</a>{% endif %}{% endfor %}</nav></div>
+<section class="rg-end"><div class="bw"><h2>{{ page.product_name }} 자판기, 상품 구성부터 함께 정합니다</h2><p>공간 사진과 팔고 싶은 상품만 알려주셔도 상담할 수 있습니다.</p><a class="rg-btn" href="https://naver.me/GxrdxD4F" target="_blank" rel="noopener">무료 견적받기</a></div></section>

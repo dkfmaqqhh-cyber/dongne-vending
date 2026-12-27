@@ -172,3 +172,21 @@ img{max-width:100%;height:auto}
 .pa-area{margin:34px 0 0;padding-top:22px;border-top:1px solid #eadccb}
 .rg-more{margin:44px 0 0}
 .rg-more h2{font-size:21px}
+/* 135차: 상품별 자판기 페이지(/product/) */
+.pd-ph{position:relative;margin:0 0 0 auto}
+.pd-ph figcaption{position:absolute;left:10px;bottom:10px;background:rgba(59,42,32,.78);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
+.pd-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.pd-box{background:#fff;border:1px solid #eadfcd;border-radius:14px;padding:18px 20px}
+.pd-box b{display:block;color:#3b2a20;font-size:16px;margin-bottom:8px}
+.pd-box.n b{color:#8a5a2b}
+.pd-box ul{margin:0;padding-left:18px;font-size:15px;line-height:1.8;color:#4f3d30;word-break:keep-all}
+.pd-tw{overflow-x:auto}
+.pd-tb{width:100%;border-collapse:collapse;font-size:15px;line-height:1.7;background:#fff;border:1px solid #eadfcd;border-radius:12px;overflow:hidden}
+.pd-tb th{width:120px;text-align:left;vertical-align:top;padding:12px 14px;background:#faf3e6;color:#3b2a20;border-bottom:1px solid #eadfcd;white-space:nowrap}
+.pd-tb td{padding:12px 14px;color:#4f3d30;border-bottom:1px solid #eadfcd;word-break:keep-all}
+.pd-tb tr:last-child th,.pd-tb tr:last-child td{border-bottom:0}
+.pd-ref{color:#8a7766;margin:10px 0 0;word-break:keep-all}
+@media(max-width:760px){.pd-ph{margin:0 auto}.pd-two{grid-template-columns:minmax(0,1fr)}.pd-tb th{width:84px;white-space:normal}}
+/* 135차: 메뉴 4개(상품별 추가) — 좁은 화면은 로고 줄 + 메뉴 줄 두 줄 */
+.bh-logo{flex-shrink:0}
+@media (max-width:520px){.bh-in{height:auto;flex-wrap:wrap;row-gap:6px;padding-top:8px;padding-bottom:8px}.bh-menu{width:100%;gap:5px}.bh-menu a{flex:1;text-align:center;padding:7px 4px;font-size:13px}}

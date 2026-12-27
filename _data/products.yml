@@ -1,0 +1,25 @@
+# 135차: 상품별 자판기 페이지 목록(/product/). 순서 = 네이버 검색량 순(2026-12-27 키워드 도구)
+- id: drinks
+  name: 음료
+  page: /product/drinks/
+  intro: 캔·페트·2L 생수까지 크기가 다른 음료를 한 대에 진열하고, 겨울에는 온장으로 바꿔 운영할 수 있습니다.
+- id: snacks
+  name: 과자·간식
+  page: /product/snacks/
+  intro: 작은 과자부터 박스 간식까지 상품 크기에 맞춰 배출 방식을 고르는 간식 자판기 안내입니다.
+- id: ice-cream
+  name: 아이스크림·냉동식품
+  page: /product/ice-cream/
+  intro: 얼려서 파는 아이스크림과 냉동 간편식은 냉동형 기종으로 운영합니다. 보관 온도와 설치 자리를 함께 봅니다.
+- id: ramen
+  name: 컵라면·라면
+  page: /product/ramen/
+  intro: 컵라면과 봉지라면을 자판기 안에 넣어 판매하는 구성입니다. 끓여 주는 기계가 아니라는 점을 먼저 안내합니다.
+- id: goods
+  name: 굿즈·장난감
+  page: /product/goods/
+  intro: 캐릭터 굿즈, 장난감, 카드, 기념품처럼 크기가 제각각인 상품은 칸 폭을 조절해 진열합니다.
+- id: fresh-food
+  name: 샐러드·밀키트
+  page: /product/fresh-food/
+  intro: 냉장 보관이 필요한 샐러드·도시락·밀키트는 보관 온도와 소비기한, 영업 신고 여부를 먼저 확인합니다.
